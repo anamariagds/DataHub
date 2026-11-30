@@ -1,0 +1,194 @@
+/* =========================================
+   DATAHUB - CATÁLOGO DE DATASETS
+   ========================================= */
+
+/* ---------- Cabeçalho ---------- */
+
+.datasets-header {
+    margin-bottom: 1.5rem;
+}
+
+.datasets-header .page-title {
+    margin-bottom: 0.25rem;
+}
+
+/* ---------- Filtros ---------- */
+
+.datasets-filters {
+    margin-bottom: 1.5rem;
+}
+
+.datasets-filters .card-body {
+    padding: 1.5rem;
+}
+
+.datasets-filters .form-label {
+    font-weight: 600;
+}
+
+/* ---------- Tabela ---------- */
+
+.datasets-table-card {
+    overflow: hidden;
+}
+
+.datasets-table {
+    vertical-align: middle;
+}
+
+.datasets-table thead th {
+    font-weight: 600;
+    white-space: nowrap;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.datasets-table tbody td {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.datasets-table .dataset-name {
+    font-weight: 600;
+}
+
+/* ---------- Formatos ---------- */
+
+.dataset-format {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- Ações ---------- */
+
+.dataset-actions {
+    white-space: nowrap;
+}
+
+.dataset-actions .btn {
+    font-size: 0.8rem;
+}
+
+/* ---------- Arquivos ---------- */
+
+.dataset-file-link {
+    white-space: nowrap;
+}
+
+/* ---------- Estado vazio ---------- */
+
+.datasets-empty {
+    padding: 3rem 1.25rem;
+}
+
+.datasets-empty .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   FORMULÁRIO DE DATASET
+   ========================================= */
+
+/* ---------- Estrutura ---------- */
+
+.dataset-form-page {
+    padding-bottom: 1rem;
+}
+
+.dataset-form-header {
+    margin-bottom: 1.5rem;
+}
+
+.dataset-form-card {
+    overflow: hidden;
+}
+
+.dataset-form-card .card-body {
+    padding: 1.5rem;
+}
+
+/* ---------- Campos ---------- */
+
+.dataset-form .form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.dataset-form .form-control,
+.dataset-form .form-select {
+    width: 100%;
+}
+
+.dataset-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.dataset-form .form-text {
+    margin-top: 0.4rem;
+}
+
+/* ---------- Validação ---------- */
+
+.dataset-form .field-error {
+    color: var(--bs-danger);
+    font-size: 0.875rem;
+    margin-top: 0.35rem;
+}
+
+.dataset-form .alert {
+    margin-bottom: 1.25rem;
+}
+
+/* ---------- Ações ---------- */
+
+.dataset-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+/* =========================================
+   EXCLUSÃO DE DATASET
+   ========================================= */
+
+.dataset-delete-page {
+    padding-bottom: 1rem;
+}
+
+.dataset-delete-card {
+    overflow: hidden;
+}
+
+.dataset-delete-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.dataset-delete-title {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.dataset-delete-info {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border-radius: var(--bs-border-radius);
+}
+
+.dataset-delete-info strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.dataset-delete-warning {
+    margin-bottom: 1.25rem;
+}
+
+.dataset-delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

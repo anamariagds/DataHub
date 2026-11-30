@@ -1,0 +1,135 @@
+/* =========================================
+   DATAHUB - DASHBOARD
+   ========================================= */
+
+
+/* ---------- Indicadores ---------- */
+
+.stat-card {
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-number {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #f1f5f1;
+}
+
+.stat-card p {
+    color: #c4cec5 !important;
+}
+
+
+/* ---------- Botões ---------- */
+
+.stat-card .btn-outline-dark,
+.stat-card .btn-dark {
+    color: #ffffff;
+    background-color: #385b40;
+    border: 1px solid #54775b;
+}
+
+.stat-card .btn-outline-dark:hover,
+.stat-card .btn-dark:hover {
+    color: #ffffff;
+    background-color: #496e50;
+    border-color: #6c916f;
+}
+
+
+/* ---------- Seções do dashboard ---------- */
+
+.dashboard-section {
+    margin-top: 1.5rem;
+}
+
+.dashboard-section-title {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #f1f5f1;
+}
+
+.dashboard-section p {
+    color: #c4cec5 !important;
+}
+
+
+/* ---------- Datasets recentes ---------- */
+
+.recent-datasets-card .card-body {
+    padding: 1.75rem !important;
+}
+
+.recent-datasets-card .dashboard-section-title {
+    margin-bottom: 1.25rem;
+}
+
+.recent-datasets-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.recent-dataset-item {
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    gap: 1rem;
+}
+
+.recent-dataset-item:first-child {
+    padding-top: 1.25rem;
+}
+
+.recent-dataset-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+}
+
+.recent-dataset-name {
+    font-weight: 600;
+    color: #f1f5f1;
+    margin-bottom: 0.2rem;
+}
+
+.recent-dataset-category {
+    color: #b9c7ba !important;
+    font-size: 0.85rem;
+}
+
+.recent-dataset-format {
+    background-color: #385b40;
+    color: #ffffff;
+    border: 1px solid #54775b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.45rem 0.7rem;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 576px) {
+
+    .recent-datasets-card .card-body {
+        padding: 1.25rem !important;
+    }
+
+    .recent-dataset-item {
+        padding: 0.9rem 0;
+    }
+
+    .recent-dataset-name {
+        font-size: 0.95rem;
+    }
+
+    .recent-dataset-format {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.55rem;
+    }
+
+}
