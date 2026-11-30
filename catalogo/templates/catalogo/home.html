@@ -1,98 +1,56 @@
-{% extends "catalogo/base.html" %}
+{% extends 'catalogo/base.html' %}
+{% load static %}
 
-{% block titulo %}
-Início | DataHub
+{% block titulo %}Início | DataHub{% endblock %}
+
+{% block estilos %}
+<link href='{% static "catalogo/css/dashboard.css" %}' rel='stylesheet'>
 {% endblock %}
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-
-        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
-            DataHub
-        </a>
-
-        <div class="d-flex align-items-center gap-3">
-
-            <a href="{% url 'home' %}" class="nav-link text-white">
-                Início
-            </a>
-
-            <a href="{% url 'dataset_lista' %}" class="nav-link text-white">
-                Datasets
-            </a>
-
-            <a href="{% url 'categoria_lista' %}" class="nav-link text-white">
-                Categorias
-            </a>
-
-            {% if user.is_authenticated %}
-
-                <span class="text-white">
-                    {{ user.first_name|default:user.username }}
-                </span>
-
-                <form method="POST" action="{% url 'users:signout' %}">
-                    {% csrf_token %}
-
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Sair
-                    </button>
-                </form>
-
-            {% endif %}
-
-        </div>
-
-    </div>
-</nav>
 
 {% block conteudo %}
 
-<div class="mb-5">
+<section class='mb-5'>
 
-    <h1 class="page-title">
+    <h1 class='page-title'>
         Catálogo de Dados
     </h1>
 
-    <p class="text-secondary fs-5">
+    <p class='text-secondary fs-5'>
         Organize, catalogue e encontre seus datasets
         em um único lugar.
     </p>
 
-</div>
+</section>
 
+<section class='row g-4'>
 
-<div class="row g-4">
+    <div class='col-md-6'>
 
-    <div class="col-md-6">
+        <div class='card data-card stat-card h-100'>
 
-        <div class="card data-card stat-card h-100">
+            <div class='card-body p-4'>
 
-            <div class="card-body p-4">
-
-                <div class="d-flex justify-content-between">
+                <div class='d-flex justify-content-between'>
 
                     <div>
-
-                        <p class="text-secondary mb-1">
+                        <p class='text-secondary mb-1'>
                             Categorias cadastradas
                         </p>
 
-                        <div class="stat-number">
+                        <div class='stat-number'>
                             {{ quantidade_categorias }}
                         </div>
-
                     </div>
 
-                    <div class="fs-1">
+                    <div class='fs-1'>
                         🗂️
                     </div>
 
                 </div>
 
                 <a
-                    href="{% url 'categoria_lista' %}"
-                    class="btn btn-outline-dark mt-4"
+                    href='{% url "categoria_lista" %}'
+                    class='btn btn-outline-dark mt-4'
                 >
                     Gerenciar categorias
                 </a>
@@ -103,36 +61,33 @@ Início | DataHub
 
     </div>
 
+    <div class='col-md-6'>
 
-    <div class="col-md-6">
+        <div class='card data-card stat-card h-100'>
 
-        <div class="card data-card stat-card h-100">
+            <div class='card-body p-4'>
 
-            <div class="card-body p-4">
-
-                <div class="d-flex justify-content-between">
+                <div class='d-flex justify-content-between'>
 
                     <div>
-
-                        <p class="text-secondary mb-1">
+                        <p class='text-secondary mb-1'>
                             Datasets cadastrados
                         </p>
 
-                        <div class="stat-number">
+                        <div class='stat-number'>
                             {{ quantidade_datasets }}
                         </div>
-
                     </div>
 
-                    <div class="fs-1">
+                    <div class='fs-1'>
                         🗃️
                     </div>
 
                 </div>
 
                 <a
-                    href="{% url 'dataset_lista' %}"
-                    class="btn btn-dark mt-4"
+                    href='{% url "dataset_lista" %}'
+                    class='btn btn-dark mt-4'
                 >
                     Explorar datasets
                 </a>
@@ -143,18 +98,17 @@ Início | DataHub
 
     </div>
 
-</div>
+</section>
 
+<section class='card data-card dashboard-section'>
 
-<div class="card data-card mt-4">
+    <div class='card-body p-4'>
 
-    <div class="card-body p-4">
-
-        <h4 class="fw-bold">
+        <h4 class='dashboard-section-title'>
             Sobre o DataHub
         </h4>
 
-        <p class="text-secondary mb-0">
+        <p class='text-secondary mb-0'>
             O DataHub permite organizar conjuntos de dados
             por categoria, origem, formato e data de atualização.
             Também é possível associar arquivos aos datasets
@@ -163,46 +117,37 @@ Início | DataHub
 
     </div>
 
-</div>
-
+</section>
 
 {% if datasets_recentes %}
 
-<div class="card data-card mt-4">
+<section class='card data-card dashboard-section recent-datasets-card'>
 
-    <div class="card-body p-4">
+    <div class='card-body p-4'>
 
-        <h4 class="fw-bold mb-4">
+        <h4 class='dashboard-section-title'>
             Datasets recentes
         </h4>
 
-        <div class="list-group list-group-flush">
+        <div class='recent-datasets-list'>
 
             {% for dataset in datasets_recentes %}
 
-            <div
-                class="
-                    list-group-item
-                    px-0
-                    d-flex
-                    justify-content-between
-                    align-items-center
-                "
-            >
+            <div class='recent-dataset-item d-flex justify-content-between align-items-center'>
 
-                <div>
+                <div class='recent-dataset-info'>
 
-                    <div class="fw-semibold">
+                    <div class='recent-dataset-name'>
                         {{ dataset.nome }}
                     </div>
 
-                    <small class="text-secondary">
+                    <small class='recent-dataset-category'>
                         {{ dataset.categoria }}
                     </small>
 
                 </div>
 
-                <span class="badge text-bg-dark">
+                <span class='badge recent-dataset-format'>
                     {{ dataset.get_formato_display }}
                 </span>
 
@@ -214,7 +159,7 @@ Início | DataHub
 
     </div>
 
-</div>
+</section>
 
 {% endif %}
 

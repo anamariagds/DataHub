@@ -1,0 +1,231 @@
+/* =========================================
+   DATAHUB - TEMA GLOBAL DARK
+   ========================================= */
+
+:root {
+    --dh-bg: #111713;
+    --dh-surface: #19221c;
+    --dh-surface-hover: #222e25;
+    --dh-border: #303d33;
+
+    --dh-primary: #8cae78;
+    --dh-primary-hover: #a4c58e;
+    --dh-primary-dark: #263b29;
+
+    --dh-text: #e8eee8;
+    --dh-text-muted: #a2afa3;
+
+    --dh-danger: #d97979;
+    --dh-success: #91b982;
+}
+
+/* ---------- Estrutura geral ---------- */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--dh-bg);
+    color: var(--dh-text);
+    min-height: 100vh;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* ---------- Navegação ---------- */
+
+.navbar {
+    background-color: var(--dh-surface) !important;
+    border-bottom: 1px solid var(--dh-border);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+    color: var(--dh-primary) !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar .nav-link,
+.navbar .navbar-text {
+    color: var(--dh-text-muted) !important;
+}
+
+.navbar .nav-link:hover {
+    color: var(--dh-primary-hover) !important;
+}
+
+/* ---------- Cartões ---------- */
+
+.card,
+.data-card,
+.stat-card {
+    background-color: var(--dh-surface);
+    color: var(--dh-text);
+    border: 1px solid var(--dh-border);
+    border-radius: 18px;
+}
+
+.data-card {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--dh-primary);
+}
+
+.stat-number {
+    color: var(--dh-primary);
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+/* ---------- Títulos e textos ---------- */
+
+.page-title {
+    color: var(--dh-text);
+    font-weight: 700;
+}
+
+.dataset-name {
+    color: var(--dh-text);
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--dh-text-muted) !important;
+}
+
+/* ---------- Tabelas ---------- */
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--dh-text);
+    --bs-table-border-color: var(--dh-border);
+    --bs-table-striped-bg: var(--dh-surface-hover);
+    --bs-table-striped-color: var(--dh-text);
+    --bs-table-hover-bg: var(--dh-surface-hover);
+    --bs-table-hover-color: var(--dh-text);
+
+    vertical-align: middle;
+}
+
+.table thead th {
+    color: var(--dh-primary);
+    white-space: nowrap;
+    border-bottom-color: var(--dh-border);
+}
+
+/* ---------- Formulários ---------- */
+
+.form-control,
+.form-select {
+    background-color: var(--dh-bg);
+    color: var(--dh-text);
+    border: 1px solid var(--dh-border);
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--dh-surface);
+    color: var(--dh-text);
+    border-color: var(--dh-primary);
+    box-shadow: 0 0 0 0.2rem rgba(140, 174, 120, 0.18);
+}
+
+.form-control::placeholder {
+    color: var(--dh-text-muted);
+}
+
+.form-select option {
+    background-color: var(--dh-surface);
+    color: var(--dh-text);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+    border-radius: 9px;
+}
+
+.btn-primary {
+    background-color: var(--dh-primary-dark);
+    border-color: var(--dh-primary);
+    color: var(--dh-text);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--dh-primary);
+    border-color: var(--dh-primary);
+    color: #111713;
+}
+
+.btn-outline-primary {
+    color: var(--dh-primary);
+    border-color: var(--dh-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--dh-primary);
+    border-color: var(--dh-primary);
+    color: #111713;
+}
+
+.btn-success {
+    background-color: #486b46;
+    border-color: #486b46;
+}
+
+.btn-danger {
+    background-color: #873f43;
+    border-color: #873f43;
+}
+
+/* ---------- Links ---------- */
+
+a {
+    color: var(--dh-primary);
+}
+
+a:hover {
+    color: var(--dh-primary-hover);
+}
+
+/* ---------- Estados vazios ---------- */
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--dh-text-muted);
+}
+
+/* ---------- Alertas ---------- */
+
+.alert {
+    border-radius: 12px;
+}
+
+/* ---------- Rodapé ---------- */
+
+footer {
+    margin-top: 70px;
+    padding: 25px 0;
+    color: var(--dh-text-muted);
+    text-align: center;
+    border-top: 1px solid var(--dh-border);
+}

@@ -1,109 +1,129 @@
+
 {% extends "catalogo/base.html" %}
 
 {% block titulo %}
 {{ titulo }} | DataHub
 {% endblock %}
 
+{% block estilos %}
+{% load static %}
+<link
+    href="{% static 'catalogo/css/datasets.css' %}"
+    rel="stylesheet"
+>
+{% endblock %}
 
 {% block conteudo %}
 
-<div class="row justify-content-center">
+<div class="dataset-form-page">
 
-    <div class="col-lg-8">
+    <div class="row justify-content-center">
 
-        <div class="mb-4">
+        <div class="col-lg-8">
 
-            <h1 class="page-title">
-                {{ titulo }}
-            </h1>
+            <!-- Cabeçalho -->
 
-            <p class="text-secondary">
-                Preencha os dados abaixo para registrar
-                o conjunto de dados.
-            </p>
+            <header class="dataset-form-header">
 
-        </div>
+                <h1 class="page-title">
+                    {{ titulo }}
+                </h1>
 
+                <p class="text-secondary mb-0">
+                    Preencha os dados abaixo para registrar
+                    o conjunto de dados.
+                </p>
 
-        <div class="card data-card">
-
-            <div class="card-body p-4">
-
-                <form
-                    method="POST"
-                    enctype="multipart/form-data"
-                >
-
-                    {% csrf_token %}
+            </header>
 
 
-                    {% if form.non_field_errors %}
+            <!-- Formulário -->
 
-                    <div class="alert alert-danger">
+            <div class="card data-card dataset-form-card">
 
-                        {% for erro in form.non_field_errors %}
-                            {{ erro }}
-                        {% endfor %}
+                <div class="card-body">
 
-                    </div>
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="dataset-form"
+                    >
 
-                    {% endif %}
+                        {% csrf_token %}
 
 
-                    {% for field in form %}
+                        {% if form.non_field_errors %}
 
-                    <div class="mb-3">
+                        <div class="alert alert-danger">
 
-                        <label
-                            class="form-label fw-semibold"
-                            for="{{ field.id_for_label }}"
-                        >
-                            {{ field.label }}
-                        </label>
+                            {% for erro in form.non_field_errors %}
+                                {{ erro }}
+                            {% endfor %}
 
-                        {{ field }}
-
-                        {% if field.help_text %}
-
-                        <div class="form-text">
-                            {{ field.help_text }}
                         </div>
 
                         {% endif %}
 
 
-                        {% for error in field.errors %}
+                        {% for field in form %}
 
-                        <div class="text-danger small mt-1">
-                            {{ error }}
+                        <div class="mb-3">
+
+                            <label
+                                class="form-label"
+                                for="{{ field.id_for_label }}"
+                            >
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+
+                            {% if field.help_text %}
+
+                            <div class="form-text">
+                                {{ field.help_text }}
+                            </div>
+
+                            {% endif %}
+
+
+                            {% for error in field.errors %}
+
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+
+                            {% endfor %}
+
                         </div>
 
                         {% endfor %}
 
-                    </div>
 
-                    {% endfor %}
+                        <!-- Ações -->
 
+                        <div class="dataset-form-actions">
 
-                    <div class="d-flex gap-2 mt-4">
+                            <button
+                                type="submit"
+                                class="btn btn-dark"
+                            >
+                                Salvar Dataset
+                            </button>
 
-                        <button
-                            type="submit"
-                            class="btn btn-dark"
-                        >
-                            Salvar Dataset
-                        </button>
+                            <a
+                                href="{% url 'dataset_lista' %}"
+                                class="btn btn-outline-secondary"
+                            >
+                                Cancelar
+                            </a>
 
-                        <a
-                            href="{% url 'dataset_lista' %}"
-                            class="btn btn-outline-secondary"
-                        >
-                            Cancelar
-                        </a>
+                        </div>
 
-                    </div>
+                    </form>
 
-                </form>
+                </div>
 
             </div>
 
